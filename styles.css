@@ -177,29 +177,14 @@ h2 em{
 
 .brand{display:flex;align-items:center;gap:.7rem}
 
-/* logo lockup — rebuilt from the FRENCH KISS DJ wordmark */
+/* logo — the supplied FRENCH KISS DJ wordmark, trimmed to its artwork */
 .brand-logo{
-  display:grid;justify-items:start;
-  font-family:var(--display);text-transform:uppercase;
-  line-height:.78;letter-spacing:-.02em;color:var(--bone);
+  display:block;
+  width:auto;
+  height:clamp(2.4rem,3.4vw,3.15rem);
+  transition:opacity .3s var(--ease);
 }
-.brand-logo .bl-word{display:block}
-.bl-french{font-size:.8rem;letter-spacing:.01em}
-.bl-kiss{font-size:1.3rem;letter-spacing:-.012em}
-.bl-french{text-align:left}
-.bl-kiss{text-align:left}
-.bl-dj{
-  display:flex;align-items:center;gap:.22rem;
-  justify-self:end;
-  margin-top:.14rem;
-  font-size:.5rem;letter-spacing:.16em;color:var(--red);
-}
-.bl-pulse{position:relative;display:block;width:.8rem;height:1px;background:currentColor}
-.bl-pulse::after{
-  content:"";position:absolute;left:42%;top:-2.5px;
-  width:1px;height:6px;background:currentColor;transform:skewX(-18deg);
-}
-.brand:hover .bl-kiss{color:var(--red)}
+.brand:hover .brand-logo{opacity:.82}
 
 .sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
