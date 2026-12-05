@@ -142,8 +142,13 @@ h2 em{
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--red);color:var(--ink)}
 .btn-primary:hover{background:var(--bone);color:var(--ink)}
-.btn-ghost{border-color:var(--line-strong);color:var(--bone)}
-.btn-ghost:hover{border-color:var(--bone);background:rgba(242,237,228,.06)}
+.btn-ghost{
+  border-color:rgba(242,237,228,.55);color:var(--bone);
+  background:rgba(10,10,10,.55);
+  -webkit-backdrop-filter:blur(6px) saturate(120%);
+  backdrop-filter:blur(6px) saturate(120%);
+}
+.btn-ghost:hover{border-color:var(--bone);background:rgba(10,10,10,.78);color:var(--bone)}
 .btn-small{padding:.75rem 1.15rem;font-size:.64rem}
 
 .link-line{
@@ -471,7 +476,6 @@ h2 em{
     linear-gradient(180deg,rgba(10,10,10,.8) 0%,rgba(10,10,10,0) 26%,rgba(10,10,10,.55) 72%,rgba(10,10,10,.92) 100%);
 }
 .hero-win-grid{
-  position:relative;z-index:2;
   display:grid;
   grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
   align-items:center;
@@ -485,6 +489,7 @@ h2 em{
 .hero-win .hero-lede b{color:var(--bone);font-weight:500;letter-spacing:.04em}
 
 .hero-plaque{
+  position:relative;z-index:2;
   justify-self:end;
   width:min(100%,21rem);
   margin:0;
@@ -549,16 +554,27 @@ h2 em{
 .night-copy .show-facts{max-width:32rem}
 
 @media (max-width:900px){
-  .hero-win-grid{grid-template-columns:1fr;min-height:0;gap:1.8rem;padding-block:1.2rem}
+  .hero-win{padding-top:calc(var(--nav-h) + 1rem)}
+  .hero-win-grid{grid-template-columns:1fr;min-height:0;gap:1.6rem;padding-block:1rem}
   .hero-win .hero-copy{order:0}
   .hero-win .hero-title{font-size:clamp(3.2rem,11.5vw,5.4rem)}
-  .hero-plaque{justify-self:start;width:min(64%,15rem)}
+  .hero-win .hero-scrim{display:none}
+  .hero-win .hero-photo{
+    position:relative;inset:auto;order:1;z-index:0;
+    width:100%;height:auto;aspect-ratio:4/5;max-height:72svh;
+  }
+  .hero-win .hero-photo img{object-position:50% 18%;filter:saturate(1.02) contrast(1.03)}
+  .hero-win .hero-photo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 72%,rgba(10,10,10,.7) 100%);
+  }
+  .hero-plaque{order:2;justify-self:start;width:min(64%,15rem)}
   .night-grid{grid-template-columns:1fr}
   .night-photo{order:-1;max-width:26rem}
 }
 
 @media (max-width:640px){
-  .hero-win .hero-title{font-size:clamp(2.9rem,12.5vw,4rem)}
+  .hero-win .hero-title{font-size:clamp(2.5rem,10.6vw,3.5rem);line-height:1.04}
   .hero-plaque{width:min(72%,13rem)}
 }
 
