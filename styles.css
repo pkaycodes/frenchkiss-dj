@@ -336,6 +336,8 @@ h2 em{
 }
 .hero-lede p + p{margin-top:.85em}
 .hero-lede strong{color:var(--bone);font-weight:600}
+.hero-lede strong.lede-red{color:var(--red);font-weight:700}
+.hero-lede .nowrap{white-space:nowrap}
 .hero-lede .lede-meta{
   font-size:.92em;
   letter-spacing:.04em;
