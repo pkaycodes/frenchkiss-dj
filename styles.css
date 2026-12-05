@@ -531,46 +531,53 @@ h2 em{
 
 .night{
   position:relative;
-  padding:clamp(2.8rem,5.5vw,4.6rem) 0;
+  overflow:hidden;
+  min-height:clamp(26rem,46vw,36rem);
   border-bottom:1px solid var(--line);
+  background:var(--ink-2);
+}
+.night-bg{
+  position:absolute;inset:0;z-index:0;
+  background-image:url("assets/img/fk-award-stage.webp?v=1");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:50% 18%;
+}
+.night-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    radial-gradient(58% 120% at 100% 0%,rgba(255,59,38,.14),rgba(255,59,38,0) 70%),
-    var(--ink-2);
+    linear-gradient(90deg,rgba(10,10,10,.97) 0%,rgba(10,10,10,.92) 32%,rgba(10,10,10,.55) 56%,rgba(10,10,10,.28) 100%),
+    linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.1) 38%,rgba(10,10,10,.82) 100%);
 }
-.night-grid{
-  display:grid;
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  align-items:center;
-  gap:clamp(1.6rem,4vw,3.4rem);
+.night-inner{
+  position:relative;z-index:2;
+  max-width:34rem;
+  padding:clamp(3.2rem,6.5vw,5.2rem) 0;
 }
-.night-photo{margin:0}
-.night-photo img{width:100%;height:auto;border:1px solid var(--line-strong);background:var(--ink-2)}
-.night-photo figcaption{
-  margin-top:.6rem;
-  font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);
-}
-.night-copy h2{margin-top:.9rem;max-width:16ch;font-size:clamp(2.2rem,4.6vw,3.6rem)}
-.night-copy .show-facts{max-width:32rem}
+.night-inner h2{margin-top:.9rem;max-width:13ch;font-size:clamp(2.4rem,4.8vw,3.8rem)}
+.night-inner .show-facts{max-width:30rem}
 
 @media (max-width:900px){
-  .hero-win{padding-top:calc(var(--nav-h) + 1rem)}
+  .hero-win{padding-top:calc(var(--nav-h) + .8rem)}
   .hero-win-grid{grid-template-columns:1fr;min-height:0;gap:1.6rem;padding-block:1rem}
   .hero-win .hero-copy{order:0}
   .hero-win .hero-title{font-size:clamp(3.2rem,11.5vw,5.4rem)}
-  .hero-win .hero-scrim{display:none}
-  .hero-win .hero-photo{
-    position:relative;inset:auto;order:1;z-index:0;
-    width:100%;height:auto;aspect-ratio:4/5;max-height:72svh;
+  .hero-win .hero-photo{position:absolute;inset:0}
+  .hero-win .hero-photo img{object-position:52% 14%;filter:saturate(1.02) contrast(1.04)}
+  .hero-win .hero-scrim{
+    background:
+      linear-gradient(180deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.82) 26%,rgba(10,10,10,.66) 54%,rgba(10,10,10,.88) 82%,rgba(10,10,10,.98) 100%);
   }
-  .hero-win .hero-photo img{object-position:50% 18%;filter:saturate(1.02) contrast(1.03)}
-  .hero-win .hero-photo::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 72%,rgba(10,10,10,.7) 100%);
+  .hero-plaque{order:1;justify-self:start;width:min(58%,13rem);margin-top:1.2rem}
+  .night{min-height:0}
+  .night-bg{background-position:50% 2%}
+  .night-scrim{
+    background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.3) 24%,rgba(10,10,10,.9) 46%,rgba(10,10,10,.97) 100%);
   }
-  .hero-plaque{order:2;justify-self:start;width:min(64%,15rem)}
-  .night-grid{grid-template-columns:1fr}
-  .night-photo{order:-1;max-width:26rem}
+  .night-inner{max-width:none;padding-top:62vw;text-align:center}
+  .night-inner h2{margin-inline:auto}
+  .night-inner .show-facts{margin-inline:auto;text-align:center}
+  .night-inner .show-actions{justify-content:center}
 }
 
 @media (max-width:640px){
