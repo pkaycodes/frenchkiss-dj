@@ -491,7 +491,7 @@ h2 em{
 .hero-plaque{
   position:relative;z-index:2;
   justify-self:end;
-  width:min(100%,21rem);
+  width:min(100%,19rem);
   margin:0;
   padding:.65rem;
   border:1px solid rgba(242,237,228,.24);
@@ -527,35 +527,26 @@ h2 em{
   pointer-events:none;
 }
 
-/* ── the night ───────────────────────────────────────────── */
+/* ── award cards beside the plaque ──────────────────────── */
 
-.night{
-  position:relative;
-  overflow:hidden;
-  min-height:clamp(26rem,46vw,36rem);
-  border-bottom:1px solid var(--line);
-  background:var(--ink-2);
-}
-.night-bg{
-  position:absolute;inset:0;z-index:0;
-  background-image:url("assets/img/fk-award-stage.webp?v=1");
-  background-repeat:no-repeat;
-  background-size:cover;
-  background-position:50% 18%;
-}
-.night-scrim{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(10,10,10,.97) 0%,rgba(10,10,10,.92) 32%,rgba(10,10,10,.55) 56%,rgba(10,10,10,.28) 100%),
-    linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.1) 38%,rgba(10,10,10,.82) 100%);
-}
-.night-inner{
+.hero-cards{
   position:relative;z-index:2;
-  max-width:34rem;
-  padding:clamp(3.2rem,6.5vw,5.2rem) 0;
+  display:grid;justify-items:end;gap:clamp(.9rem,1.8vw,1.4rem);
 }
-.night-inner h2{margin-top:.9rem;max-width:13ch;font-size:clamp(2.4rem,4.8vw,3.8rem)}
-.night-inner .show-facts{max-width:30rem}
+.hero-shot{
+  margin:0;
+  width:min(100%,14rem);
+  padding:.55rem .55rem .7rem;
+  background:var(--bone);
+  box-shadow:0 26px 60px rgba(0,0,0,.55);
+  transform:rotate(2.4deg);
+}
+.hero-shot img{width:100%;height:auto;display:block}
+.hero-shot figcaption{
+  margin-top:.45rem;
+  font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(10,10,10,.62);text-align:center;
+}
 
 @media (max-width:900px){
   .hero-win{padding-top:calc(var(--nav-h) + .8rem)}
@@ -569,15 +560,9 @@ h2 em{
       linear-gradient(180deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.82) 26%,rgba(10,10,10,.66) 54%,rgba(10,10,10,.88) 82%,rgba(10,10,10,.98) 100%);
   }
   .hero-plaque{order:1;justify-self:start;width:min(58%,13rem);margin-top:1.2rem}
-  .night{min-height:0}
-  .night-bg{background-position:50% 2%}
-  .night-scrim{
-    background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.3) 24%,rgba(10,10,10,.9) 46%,rgba(10,10,10,.97) 100%);
-  }
-  .night-inner{max-width:none;padding-top:62vw;text-align:center}
-  .night-inner h2{margin-inline:auto}
-  .night-inner .show-facts{margin-inline:auto;text-align:center}
-  .night-inner .show-actions{justify-content:center}
+  .hero-cards{order:1;justify-items:start;grid-template-columns:1fr;gap:1rem;margin-top:1.2rem}
+  .hero-shot{width:min(64%,13rem);transform:rotate(2deg)}
+  .hero-plaque{width:min(64%,13rem);margin-top:.4rem}
 }
 
 @media (max-width:640px){

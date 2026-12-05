@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/fk-award-point.webp?v=1">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=30">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -54,7 +54,7 @@
 <main id="main">
 
   <!-- ───────────────────────── the award ───────────────────────── -->
-  <section class="hero hero-win" aria-labelledby="hero-title">
+  <section class="hero hero-win" id="award" aria-labelledby="hero-title">
     <div class="hero-scrim" aria-hidden="true"></div>
     <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
@@ -81,11 +81,19 @@
         </dl>
       </div>
 
-      <figure class="hero-plaque">
-        <img src="assets/img/fk-award-plaque.webp?v=1" width="1240" height="1600"
-             alt="The Ghana DJ Awards 2026 trophy plaque: House DJ of the Year, French Kiss.">
-        <figcaption>House DJ of the Year &middot; 26</figcaption>
-      </figure>
+      <div class="hero-cards">
+        <figure class="hero-shot">
+          <img src="assets/img/fk-award-stage.webp?v=1" width="1320" height="1452"
+               alt="FrenchKiss on stage at the Ghana DJ Awards 2026, holding the House DJ of the Year plaque.">
+          <figcaption>The Palms, Accra &middot; 4 Dec 2026</figcaption>
+        </figure>
+
+        <figure class="hero-plaque">
+          <img src="assets/img/fk-award-plaque.webp?v=1" width="1240" height="1600"
+               alt="The Ghana DJ Awards 2026 trophy plaque: House DJ of the Year, French Kiss.">
+          <figcaption>House DJ of the Year &middot; 26</figcaption>
+        </figure>
+      </div>
 
       <figure class="hero-photo" aria-hidden="true">
         <img src="assets/img/fk-award-point.webp?v=1" width="1259" height="1600" fetchpriority="high" alt="">
@@ -100,30 +108,6 @@
       <span>House DJ of the Year 2026</span><i>✶</i><span>Amapiano</span><i>✶</i><span>Afrobeats</span><i>✶</i><span>Afro-house</span><i>✶</i><span>Dancehall</span><i>✶</i><span>Hip-hop</span><i>✶</i><span>R&amp;B</span><i>✶</i>
     </div>
   </div>
-
-  <!-- ───────────────────────── the night ───────────────────────── -->
-  <section class="night" id="award" aria-labelledby="night-title">
-    <div class="night-bg" aria-hidden="true"></div>
-    <div class="night-scrim" aria-hidden="true"></div>
-
-    <div class="wrap">
-      <div class="night-inner">
-        <p class="vote-kicker"><span class="vote-dot" aria-hidden="true"></span>Thank you</p>
-        <h2 id="night-title">That one was <em>yours.</em></h2>
-        <p class="vote-lede">House DJ of the Year, voted in by the people who have been in the room all along — every dial, every DJ412, every message forwarded to a friend. Thank you for voting, Accra. The plaque is on the shelf and the booth is still open.</p>
-
-        <dl class="show-facts">
-          <div><dt>Award</dt><dd>House DJ of the Year</dd></div>
-          <div><dt>Night</dt><dd>Ghana DJ Awards 2026<br>The Palms, Accra</dd></div>
-        </dl>
-
-        <div class="show-actions">
-          <a class="btn btn-primary" href="#booking">Book the award-winning booth <span aria-hidden="true">↗</span></a>
-          <button class="btn btn-ghost" type="button" data-confetti>More confetti <span aria-hidden="true">✶</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ───────────────────────── listen ───────────────────────── -->
   <section class="section listen" id="listen">
