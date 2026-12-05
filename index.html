@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrenchKiss DJ — the world’s greatest DJ · Accra</title>
-<meta name="description" content="FrenchKiss DJ, the world’s greatest DJ, plays amapiano, Afrobeats and afro-house out of Accra, Ghana. Club sets, festivals and private parties, plus edits on FKTV Live. Bookings open.">
+<title>FrenchKiss DJ — House DJ of the Year 2026 · Accra</title>
+<meta name="description" content="FrenchKiss is House DJ of the Year at the Ghana DJ Awards 2026. Thank you for every vote. Amapiano, Afrobeats and afro-house out of Accra, Ghana — club sets, festivals and private parties, plus edits on FKTV Live. Bookings open.">
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FrenchKiss DJ — the world’s greatest DJ">
-<meta property="og:description" content="Amapiano, Afrobeats and afro-house out of Accra. Mixes, edits and bookings.">
-<meta property="og:image" content="assets/img/hero-fk.jpg">
+<meta property="og:title" content="FrenchKiss DJ — House DJ of the Year 2026">
+<meta property="og:description" content="Won at the Ghana DJ Awards 2026. Thank you to everyone who voted. Bookings open — Accra, London, worldwide.">
+<meta property="og:image" content="assets/img/fk-award-plaque.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FrenchKiss DJ — House DJ of the Year 2026">
+<meta name="twitter:description" content="Won at the Ghana DJ Awards 2026. Thank you to everyone who voted.">
+<meta name="twitter:image" content="assets/img/fk-award-plaque.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='27' fill='%23FF3B26' text-anchor='middle'%3EFK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="preload" as="image" href="assets/img/fk-award-stage.webp?v=1">
+<link rel="stylesheet" href="styles.css?v=24">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
@@ -35,7 +40,6 @@
       <a href="#listen"><span>01</span>Listen</a>
       <a href="#about"><span>02</span>About</a>
       <a href="events.html">Events</a>
-      <a class="nav-vote" href="#vote"><i aria-hidden="true"></i>Vote</a>
       <a class="nav-cta" href="#booking">Booking <span aria-hidden="true">↗</span></a>
     </nav>
 
@@ -49,87 +53,76 @@
 
 <main id="main">
 
-  <!-- ───────────────────────── hero ───────────────────────── -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-bg" aria-hidden="true"></div>
-
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Accra, Ghana &middot; Bookings open</p>
-      <h1 class="hero-title" id="hero-title">
-        <span class="line">French</span>
-        <span class="line outline">Kiss</span>
-      </h1>
-      <p class="hero-role"><span>DJ</span><i aria-hidden="true">/</i><span>Club sets</span><i aria-hidden="true">/</i><span>Open format</span></p>
-      <p class="hero-tag"><span aria-hidden="true">✶</span> World’s greatest DJ</p>
-      <p class="hero-lede">Amapiano, Afrobeats and afro-house, picked close and blended long. A decade behind the decks in Accra, a steady stream of edits on FKTV Live, and a booking diary that keeps moving.</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#booking">Book a date <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="#listen">Listen <span aria-hidden="true">↓</span></a>
-      </div>
-
-      <dl class="hero-meta">
-        <div><dt>Based</dt><dd>Accra, GH</dd></div>
-        <div><dt>Sound</dt><dd>Amapiano &amp; Afrobeats</dd></div>
-        <div><dt>Sets</dt><dd>Clubs &amp; festivals</dd></div>
-      </dl>
-    </div>
-
-    <figure class="hero-figure">
-      <div class="hero-media">
-        <img src="assets/img/hero-fk.jpg" width="1281" height="1481" fetchpriority="high"
-             alt="FrenchKiss DJ in a tan suit and dark glasses, seated poolside in front of a mural of his own portrait.">
-      </div>
-      <figcaption class="hero-cap"><span>Live &middot; Accra</span><span>Ghana</span></figcaption>
+  <!-- ───────────────────────── the award ───────────────────────── -->
+  <section class="hero hero-win" aria-labelledby="hero-title">
+    <figure class="hero-photo" aria-hidden="true">
+      <img src="assets/img/fk-award-stage.webp?v=1" width="1320" height="1452" fetchpriority="high" alt="">
     </figure>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
-    <a class="hero-scroll" href="#listen"><span>Scroll</span><i aria-hidden="true"></i></a>
+    <div class="wrap hero-win-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Ghana DJ Awards 2026 &middot; Winner</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line">House DJ</span>
+          <span class="line outline">of the year</span>
+        </h1>
+        <p class="hero-role"><span>Guinness</span><i aria-hidden="true">/</i><span>Smirnoff</span><i aria-hidden="true">/</i><span>The Palms, Accra</span></p>
+        <p class="hero-lede">FrenchKiss is House DJ of the Year. Thank you to everyone who dialled <b>*920*5*50#</b>, keyed in DJ412 and pushed it out to their people — that plaque came off your phones. Won at the Ghana DJ Awards, Friday 4 December 2026.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book a date <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="events.html">See upcoming shows <span aria-hidden="true">→</span></a>
+        </div>
+
+        <button class="confetti-btn" type="button" data-confetti>Throw the confetti again <span aria-hidden="true">✶</span></button>
+
+        <dl class="hero-meta">
+          <div><dt>Award</dt><dd>House DJ of the Year</dd></div>
+          <div><dt>Show</dt><dd>Ghana DJ Awards 2026</dd></div>
+          <div><dt>Voted by</dt><dd>the people</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-plaque">
+        <img src="assets/img/fk-award-plaque.webp?v=1" width="1240" height="1600"
+             alt="The Ghana DJ Awards 2026 trophy plaque: House DJ of the Year, French Kiss.">
+        <figcaption>House DJ of the Year &middot; 26</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- ───────────────────────── marquee ───────────────────────── -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Amapiano</span><i>✶</i><span>Afrobeats</span><i>✶</i><span>Afro-house</span><i>✶</i><span>Dancehall</span><i>✶</i><span>Hip-hop</span><i>✶</i><span>R&amp;B</span><i>✶</i>
-      <span>Amapiano</span><i>✶</i><span>Afrobeats</span><i>✶</i><span>Afro-house</span><i>✶</i><span>Dancehall</span><i>✶</i><span>Hip-hop</span><i>✶</i><span>R&amp;B</span><i>✶</i>
+      <span>House DJ of the Year 2026</span><i>✶</i><span>Amapiano</span><i>✶</i><span>Afrobeats</span><i>✶</i><span>Afro-house</span><i>✶</i><span>Dancehall</span><i>✶</i><span>Hip-hop</span><i>✶</i><span>R&amp;B</span><i>✶</i>
+      <span>House DJ of the Year 2026</span><i>✶</i><span>Amapiano</span><i>✶</i><span>Afrobeats</span><i>✶</i><span>Afro-house</span><i>✶</i><span>Dancehall</span><i>✶</i><span>Hip-hop</span><i>✶</i><span>R&amp;B</span><i>✶</i>
     </div>
   </div>
 
-  <!-- ───────────────────────── vote ───────────────────────── -->
-  <section class="vote" id="vote" aria-labelledby="vote-title">
-    <div class="wrap">
-      <div class="vote-panel">
-        <div class="vote-copy">
-          <p class="vote-kicker"><span class="vote-dot" aria-hidden="true"></span>Ghana DJ Awards 2026 &middot; Voting live</p>
-          <h2 id="vote-title">Nominated for <em>House DJ</em> of the year.</h2>
-          <p class="vote-lede">FrenchKiss is up for House DJ of the Year at the Ghana DJ Awards. Voting runs until the ceremony on Friday 4 December at The Palms Convention Centre — dial in and put the code through.</p>
+  <!-- ───────────────────────── the night ───────────────────────── -->
+  <section class="night" id="award" aria-labelledby="night-title">
+    <div class="wrap night-grid">
+      <figure class="night-photo">
+        <img src="assets/img/fk-award-point.webp?v=1" width="1259" height="1600" loading="lazy"
+             alt="FrenchKiss pointing at the room on stage at the Ghana DJ Awards 2026, the House DJ of the Year plaque in his other hand.">
+        <figcaption>The Palms, Accra &middot; 4 December 2026</figcaption>
+      </figure>
 
-          <dl class="vote-facts">
-            <div><dt>Nominee code</dt><dd>DJ412</dd></div>
-            <div><dt>Category</dt><dd>House DJ of the Year</dd></div>
-            <div><dt>Ceremony</dt><dd>Fri 4 Dec &middot; 7pm<br>The Palms, Accra</dd></div>
-          </dl>
+      <div class="night-copy">
+        <p class="vote-kicker"><span class="vote-dot" aria-hidden="true"></span>Thank you</p>
+        <h2 id="night-title">That one was <em>yours.</em></h2>
+        <p class="vote-lede">House DJ of the Year, voted in by the people who have been in the room all along — every dial, every DJ412, every message forwarded to a friend. Thank you for voting, Accra. The plaque is on the shelf and the booth is still open.</p>
 
-          <a class="link-line vote-more" href="vote.html">Open the vote page <span aria-hidden="true">↗</span></a>
-        </div>
+        <dl class="show-facts">
+          <div><dt>Award</dt><dd>House DJ of the Year</dd></div>
+          <div><dt>Night</dt><dd>Ghana DJ Awards 2026<br>The Palms, Accra</dd></div>
+        </dl>
 
-        <figure class="vote-flyer">
-          <img src="assets/img/fk-awards-flyer.webp?v=1" width="1244" height="1600" loading="lazy"
-               alt="Ghana DJ Awards 2026 flyer: FrenchKiss nominated for House DJ of the Year, nominee code DJ412, dial *920*5*50#. Friday 4 December at 7pm, The Palms Convention Centre, Accra.">
-          <figcaption>Official flyer &middot; Ghana DJ Awards 2026</figcaption>
-        </figure>
-
-        <div class="vote-dial">
-          <p class="vote-dial-label">To vote, dial</p>
-          <p class="vote-code">*920*5*<span>50</span>#</p>
-          <p class="vote-code-note">Enter nominee code <b>DJ412</b> when asked.</p>
-          <a class="btn btn-primary vote-dial-btn" href="tel:*920*5*50%23">
-            <span class="btn-label">Vote now — tap to dial</span>
-            <span aria-hidden="true">☏</span>
-          </a>
-          <button class="vote-copy-btn" type="button" data-dial="*920*5*50#" data-code="DJ412">
-            <span class="copy-label">On a computer? Copy the code instead</span>
-          </button>
-          <p class="vote-status" id="vote-status" role="status" aria-live="polite"></p>
+        <div class="show-actions">
+          <a class="btn btn-primary" href="#booking">Book the award-winning booth <span aria-hidden="true">↗</span></a>
+          <button class="btn btn-ghost" type="button" data-confetti>More confetti <span aria-hidden="true">✶</span></button>
         </div>
       </div>
     </div>
@@ -218,7 +211,7 @@
       </div>
 
       <div class="about-body">
-        <p class="standfirst">FrenchKiss DJ is a DJ based in Accra, Ghana — a regular behind the decks at the city's club nights, brand events and private parties, and the selector behind FKTV Live.</p>
+        <p class="standfirst">FrenchKiss DJ is a DJ based in Accra, Ghana — House DJ of the Year 2026, a regular behind the decks at the city's club nights, brand events and private parties, and the selector behind FKTV Live.</p>
         <p>His sets run on amapiano log drums, Afrobeats and afro-house, with dancehall and hip-hop thrown in when the room asks for it. Long blends, clean transitions, and refixes he cuts himself the week before the gig.</p>
         <p>FKTV Live is where those edits land: mashups, flips and full recorded sets, filmed in the booth and posted to YouTube and SoundCloud. It is the closest thing to standing next to the decks without paying cover.</p>
         <p>Nana Kojo Adjei by name, the selection has carried him from Accra club nights to Tech in Ghana’s Kumasi Royal Edition, and to rooms in London. Same brief wherever he plays: read the floor, then take it somewhere.</p>
@@ -361,7 +354,7 @@
     </div>
 
     <div class="footer-mid">
-      <p>Bookings &amp; press — <a href="#booking">send a request</a> or DM <a href="https://www.instagram.com/frenchkissdj/" target="_blank" rel="noopener">@frenchkissdj</a>.</p>
+      <p>House DJ of the Year 2026 &middot; bookings &amp; press — <a href="#booking">send a request</a> or DM <a href="https://www.instagram.com/frenchkissdj/" target="_blank" rel="noopener">@frenchkissdj</a>.</p>
       <p>Accra &middot; London &middot; Worldwide</p>
     </div>
 
@@ -379,6 +372,6 @@
 <audio id="booth-audio" src="assets/audio/booth.m4a" preload="none" loop></audio>
 <p class="sr-only" id="sound-note">Plays a short clip of FrenchKiss DJ mixing in the booth. Tap again to turn it off.</p>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>

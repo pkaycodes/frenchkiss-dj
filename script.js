@@ -139,86 +139,135 @@
     });
   }
 
-  /* copy text to the clipboard, with a legacy fallback */
-  async function copyText(text) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
+  /* ── confetti, for the award ─────────────────────────── */
+  const confetti = $('#confetti');
+
+  if (confetti && confetti.getContext && !reduceMotion) {
+    const ctx = confetti.getContext('2d');
+    const COLORS = ['#FF3B26', '#F2EDE4', '#F0C981', '#C41E0E', '#FF7A66', '#E8C26B'];
+    let bits = [];
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    let last = 0;
+
+    const sizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      confetti.width = Math.max(1, Math.round(width * dpr));
+      confetti.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const addBit = (x, y, vx, vy, big) => {
+      const scale = big ? 1.7 : 1;
+      bits.push({
+        x: x,
+        y: y,
+        vx: vx,
+        vy: vy,
+        w: (6 + Math.random() * 8) * scale,
+        h: (10 + Math.random() * 12) * scale,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.34,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 190 + Math.random() * 160
+      });
+    };
+
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 16.7 || 1, 2.5);
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+
+      bits = bits.filter((b) => b.life > 0 && b.y < height + 80);
+
+      bits.forEach((b) => {
+        b.vy += 0.18 * dt;
+        b.vx *= 0.993;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.rot += b.vr * dt;
+        b.life -= dt;
+
+        const flip = Math.abs(Math.cos(b.rot * 1.7));
+        ctx.globalAlpha = Math.min(1, b.life / 34);
+        ctx.fillStyle = b.color;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillRect(-b.w / 2, (-b.h * flip) / 2, b.w, Math.max(2, b.h * flip));
+        ctx.restore();
+      });
+
+      ctx.globalAlpha = 1;
+
+      if (bits.length) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+        ctx.clearRect(0, 0, width, height);
       }
-    } catch (_) { /* fall through */ }
+    };
 
-    const tmp = document.createElement('textarea');
-    tmp.value = text;
-    tmp.setAttribute('readonly', '');
-    tmp.style.position = 'fixed';
-    tmp.style.top = '0';
-    tmp.style.left = '-9999px';
-    document.body.appendChild(tmp);
-    tmp.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-    tmp.remove();
-    return ok;
-  }
+    const start = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
 
-  /* ── vote: copy the USSD dial code ───────────────────── */
-  const voteCopy = $('.vote-copy-btn');
-  const voteStatus = $('#vote-status');
-
-  if (voteCopy) {
-    voteCopy.addEventListener('click', async () => {
-      const dial = voteCopy.dataset.dial || '*920*5*50#';
-      const code = voteCopy.dataset.code || 'DJ412';
-      const label = $('.copy-label', voteCopy);
-
-      const fine = () => {
-        voteCopy.classList.add('is-done');
-        if (label) label.textContent = `${dial} copied`;
-        setStatus(voteStatus, `${dial} copied — dial it and enter ${code}.`, true);
-      };
-
-      const copied = await copyText(dial);
-
-      if (copied) fine();
-      else setStatus(voteStatus, `Dial ${dial} and enter code ${code}.`);
-    });
-  }
-
-  /* ── vote page: share / copy the link ────────────────── */
-  const shareBtn = $('#share-btn');
-  const copyLinkBtn = $('#copy-link-btn');
-  const shareStatus = $('#share-status');
-  const shareCopy = 'Vote FrenchKiss for House DJ of the Year at the Ghana DJ Awards 2026 — dial *920*5*50# and enter DJ412.';
-  const pageUrl = () => window.location.href.split('#')[0];
-
-  if (shareBtn) {
-    shareBtn.addEventListener('click', async () => {
-      const url = pageUrl();
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Vote FrenchKiss — House DJ of the Year', text: shareCopy, url });
-          return;
-        } catch (_) { /* cancelled or blocked — copy instead */ }
+    const rain = (count) => {
+      for (let i = 0; i < count; i++) {
+        addBit(
+          Math.random() * width,
+          -30 - Math.random() * height * 0.7,
+          (Math.random() - 0.5) * 2.4,
+          1.4 + Math.random() * 2.6,
+          Math.random() < 0.35
+        );
       }
+      start();
+    };
 
-      const ok = await copyText(`${shareCopy} ${url}`);
-      setStatus(
-        shareStatus,
-        ok ? 'Link copied — paste it into WhatsApp, X or anywhere else.' : `Share this page: ${url}`,
-        ok
-      );
-    });
-  }
+    const cannons = () => {
+      for (let i = 0; i < 40; i++) {
+        addBit(-10, height, 6 + Math.random() * 8, -8 - Math.random() * 7, true);
+        addBit(width + 10, height, -6 - Math.random() * 8, -8 - Math.random() * 7, true);
+      }
+      start();
+    };
 
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener('click', async () => {
-      const url = pageUrl();
-      const ok = await copyText(url);
-      if (ok) copyLinkBtn.textContent = 'Link copied ✓';
-      setStatus(shareStatus, ok ? `Copied — ${url}` : `Copy this link: ${url}`, ok);
-    });
+    let party = 0;
+
+    /* one loud volley, then confetti keeps falling for about five seconds */
+    const celebrate = () => {
+      sizeCanvas();
+      clearInterval(party);
+      rain(110);
+      cannons();
+
+      let wave = 0;
+      party = setInterval(() => {
+        wave += 1;
+        rain(26);
+        if (wave % 3 === 0) cannons();
+        if (wave >= 11) {
+          clearInterval(party);
+          party = 0;
+        }
+      }, 430);
+    };
+
+    sizeCanvas();
+    window.addEventListener('resize', sizeCanvas, { passive: true });
+
+    /* fire once the page is actually painted, not while it is still loading */
+    const openTheParty = () => setTimeout(celebrate, 600);
+    if (document.readyState === 'complete') openTheParty();
+    else window.addEventListener('load', openTheParty, { once: true });
+
+    $$('[data-confetti]').forEach((btn) => btn.addEventListener('click', celebrate));
   }
 
   /* ── booth sound (opt-in) ────────────────────────────── */
